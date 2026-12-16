@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Ghost Net Fishing</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+    <header th:replace="~{fragmente :: kopf}"></header>
+    <main>
+
+        <h2>Willkommen</h2>
+
+        <p>Hier kannst du Geisternetze melden und ihre Bergung organisieren.</p>
+
+        <div class="kacheln">
+
+            <a class="kachel" th:href="@{/melden}">Netz melden</a>
+
+            <a class="kachel" th:href="@{/netze}">Noch zu bergende Netze</a>
+
+            <a class="kachel" th:href="@{/karte}">Weltkarte</a>
+
+        </div>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Weltkarte – Ghost Net Fishing</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+</head>
+
+<body>
+    <header th:replace="~{fragmente :: kopf}"></header>
+    <main>
+
+        <h2>Weltkarte der noch nicht geborgenen Netze</h2>
+
+        <p>
+
+            <span class="punkt rot"></span> Gemeldet
+
+            <span class="punkt orange"></span> Bergung bevorstehend
+
+        </p>
+
+        <div id="karte"></div>
+    </main>
+    <script>
+
+        const karte = L.map('karte').setView([20, 0], 2);
+
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+
+            maxZoom: 18,
+
+            attribution: '&copy; OpenStreetMap-Mitwirkende'
+
+        }).addTo(karte);
+
+        fetch('/api/netze')
+
+            .then(antwort => antwort.json())
+
+            .then(netze => {
+
+                netze.forEach(netz => {
+
+                    const farbe = netz.status === 'Gemeldet' ? '#d62828' : '#f77f00';
+
+                    L.circleMarker([netz.breitengrad, netz.laengengrad], { radius: 9, color: farbe, fillOpacity: 0.8 })
+
+                        .addTo(karte)
+
+                        .bindPopup('Netz Nr. ' + netz.id + '<br>' + netz.groesse + ' m²<br>' + netz.status);
+
+                });
+
+            });
+    </script>
+</body>
+
+</html>

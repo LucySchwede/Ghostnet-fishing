@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Netz melden – Ghost Net Fishing</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+    <header th:replace="~{fragmente :: kopf}"></header>
+    <main>
+
+        <h2>Geisternetz melden</h2>
+
+        <p class="fehler" th:if="${fehler}" th:text="${fehler}"></p>
+
+        <form method="post" th:action="@{/melden}">
+
+            <label>Breitengrad (-90 bis 90)
+
+                <input type="number" name="breitengrad" step="any" min="-90" max="90" required
+                    th:value="${param.breitengrad}">
+
+            </label>
+
+            <label>Längengrad (-180 bis 180)
+
+                <input type="number" name="laengengrad" step="any" min="-180" max="180" required
+                    th:value="${param.laengengrad}">
+
+            </label>
+
+            <label>Geschätzte Größe in m²
+
+                <input type="number" name="groesse" min="1" required th:value="${param.groesse}">
+
+            </label>
+
+            <fieldset>
+
+                <legend>Deine Angaben (freiwillig, leer lassen = anonym)</legend>
+
+                <label>Name
+
+                    <input type="text" name="name" th:value="${param.name}">
+
+                </label>
+
+                <label>Telefonnummer
+
+                    <input type="tel" name="telefonnummer" th:value="${param.telefonnummer}">
+
+                </label>
+
+            </fieldset>
+
+            <button type="submit">Netz melden</button>
+
+        </form>
+    </main>
+</body>
+
+</html>

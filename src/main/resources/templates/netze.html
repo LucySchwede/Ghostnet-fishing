@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Noch zu bergen – Ghost Net Fishing</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+    <header th:replace="~{fragmente :: kopf}"></header>
+    <main>
+
+        <h2>Noch nicht geborgene Netze</h2>
+
+        <p class="erfolg" th:if="${meldung}" th:text="${meldung}"></p>
+
+        <p class="fehler" th:if="${fehler}" th:text="${fehler}"></p>
+
+        <p th:if="${netze.isEmpty()}">Zurzeit gibt es keine Netze, die geborgen werden müssen.</p>
+
+        <table th:unless="${netze.isEmpty()}">
+
+            <thead>
+
+                <tr>
+
+                    <th>Nr.</th>
+
+                    <th>Position</th>
+
+                    <th>Größe</th>
+
+                    <th>Gemeldet am</th>
+
+                    <th>Status</th>
+
+                    <th>Aktion</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr th:each="netz : ${netze}">
+
+                    <td th:text="${netz.id}"></td>
+
+                    <td th:text="${netz.breitengrad} + ', ' + ${netz.laengengrad}"></td>
+
+                    <td th:text="${netz.groesse} + ' m²'"></td>
+
+                    <td th:text="${#temporals.format(netz.gemeldetAm, 'dd.MM.yyyy HH:mm')}"></td>
+
+                    <td th:text="${netz.status.anzeigeName}"></td>
+
+                    <td>
+
+                        <form th:if="${netz.status.name() == 'GEMELDET'}" method="post"
+                            th:action="@{/netze/{id}/bergen(id=${netz.id})}" class="inline">
+
+                            <input type="text" name="name" placeholder="Name" required>
+
+                            <input type="tel" name="telefonnummer" placeholder="Telefon" required>
+
+                            <button type="submit">Bergung übernehmen</button>
+
+                        </form>
+
+                        <div th:if="${netz.status.name() == 'BERGUNG_BEVORSTEHEND'}">
+
+                            <p>Bergung durch <strong th:text="${netz.bergendePerson.name}"></strong></p>
+
+                            <form method="post" th:action="@{/netze/{id}/geborgen(id=${netz.id})}">
+
+                                <button type="submit">Als geborgen melden</button>
+
+                            </form>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+    </main>
+</body>
+
+</html>
